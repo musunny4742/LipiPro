@@ -4,7 +4,7 @@
 
 ## Features
 
-### 1. LipiPro Keyboard (`Bijoy/LipiPro.exe`)
+### 1. LipiPro Keyboard (`LipiPro/LipiPro.exe`)
 - **Typing Modes:** English, **Lipi Classic** (SutonnyMJ), **Lipi Unicode**, and **Phonetic**
 - **Keyboard Shortcuts:**
   - `Ctrl + Alt + B` — Toggle Lipi Classic / English
