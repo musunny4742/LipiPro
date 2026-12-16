@@ -278,10 +278,15 @@ namespace BanglaKeyboard
         [STAThread]
         private static void Main()
         {
-            LipiProCommon.FontInstaller.EnsureBundledFontsInstalled();
-            Application.EnableVisualStyles();
-            Application.SetCompatibleTextRenderingDefault(false);
-            Application.Run(new FloatingBarForm());
+            bool createdNew;
+            using (var mutex = new System.Threading.Mutex(true, "LipiProKeyboardSingleInstance", out createdNew))
+            {
+                if (!createdNew) return;
+                LipiProCommon.FontInstaller.EnsureBundledFontsInstalled();
+                Application.EnableVisualStyles();
+                Application.SetCompatibleTextRenderingDefault(false);
+                Application.Run(new FloatingBarForm());
+            }
         }
     }
 }

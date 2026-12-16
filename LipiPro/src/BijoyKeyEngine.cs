@@ -396,6 +396,19 @@ namespace BanglaKeyboard
                 return true;
             }
 
+            // 4b. Rophola ('z' = ্র) or Jophola ('Z' = ্য) after a consonant that already flushed a pre-base kar (e.g. প্রিয়, শ্রেষ্ঠ)
+            if ((ch == 'z' || ch == 'Z') && _lastFlushedPreKar != '\0' && _outHistory.Count > 0 && _outHistory[_outHistory.Count - 1] == _lastFlushedPreKar.ToString())
+            {
+                char kar = _lastFlushedPreKar;
+                backspaces = 1;
+                _outHistory.RemoveAt(_outHistory.Count - 1);
+                _outHistory.Add(mapped);
+                _outHistory.Add(kar.ToString());
+                toSend = mapped + kar;
+                _lastKeyChar = ch;
+                return true;
+            }
+
             // 5. Split kars: ে + া -> ো, ে + ৌ -> ৌ
             if (ch == 'f' && _outHistory.Count > 0 && _outHistory[_outHistory.Count - 1] == "\u09C7")
             {

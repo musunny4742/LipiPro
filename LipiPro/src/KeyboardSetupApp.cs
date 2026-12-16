@@ -140,8 +140,18 @@ namespace LipiProKeyboardSetup
             catch { }
         }
 
-        internal static void Uninstall(string installDir)
+        internal static void Uninstall(string fallbackInstallDir)
         {
+            string installDir = fallbackInstallDir;
+            using (var uKey = Registry.CurrentUser.OpenSubKey(@"Software\Microsoft\Windows\CurrentVersion\Uninstall\LipiPro"))
+            {
+                if (uKey != null)
+                {
+                    string loc = uKey.GetValue("InstallLocation") as string;
+                    if (!string.IsNullOrEmpty(loc)) installDir = loc;
+                }
+            }
+
             foreach (var p in Process.GetProcessesByName("LipiPro"))
             {
                 try { p.Kill(); p.WaitForExit(1000); } catch { }
